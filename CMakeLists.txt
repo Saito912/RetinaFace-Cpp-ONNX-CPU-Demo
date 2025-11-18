@@ -52,11 +52,13 @@ endif()
 
 include_directories(${CMAKE_SOURCE_DIR}/src)
 
-file(GLOB SRC_FILES "src/*.cpp")
 
 
-add_executable(face_detector main.cpp ${SRC_FILES})
-
+add_executable(face_detector
+        main.cpp
+        src/FaceDetector.cpp
+        src/OnnxEngine.cpp
+)
 target_link_libraries(face_detector PRIVATE
         ${ONNXRUNTIME_LIB}
         ${OpenCV_LIBS}
